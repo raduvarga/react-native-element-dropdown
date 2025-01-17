@@ -444,10 +444,11 @@ const DropdownComponent = React.forwardRef<IDropdownRef, DropdownProps<any>>(
     const _renderDropdown = () => {
       const isSelected = currentValue && _get(currentValue, valueField);
       return (
-        <TouchableWithoutFeedback
+        <TouchableHighlight
           testID={testID}
           accessible={!!accessibilityLabel}
           accessibilityLabel={accessibilityLabel}
+          underlayColor={activeColor)
           onPress={showOrClose}
         >
           {renderMainView?
@@ -479,7 +480,7 @@ const DropdownComponent = React.forwardRef<IDropdownRef, DropdownProps<any>>(
               />
             )}
           </View>}
-        </TouchableWithoutFeedback>
+        </TouchableHighlight>
       );
     };
 
