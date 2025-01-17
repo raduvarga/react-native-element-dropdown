@@ -448,7 +448,7 @@ const DropdownComponent = React.forwardRef<IDropdownRef, DropdownProps<any>>(
           testID={testID}
           accessible={!!accessibilityLabel}
           accessibilityLabel={accessibilityLabel}
-          underlayColor={activeColor)
+          underlayColor={activeColor}
           onPress={showOrClose}
         >
           {renderMainView?
