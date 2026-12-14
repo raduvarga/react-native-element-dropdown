@@ -22,7 +22,6 @@ import {
   Keyboard,
   KeyboardEvent,
   Modal,
-  StatusBar,
   StyleSheet,
   Text,
   TouchableHighlight,
@@ -38,8 +37,6 @@ import { styles } from './styles';
 
 const { isTablet } = useDetectDevice;
 const ic_down = require('../../assets/down.png');
-
-const statusBarHeight: number = StatusBar.currentHeight || 0;
 
 const DropdownComponent = React.forwardRef<IDropdownRef, DropdownProps<any>>(
   (props, currentRef) => {
@@ -209,8 +206,9 @@ const DropdownComponent = React.forwardRef<IDropdownRef, DropdownProps<any>>(
           setPosition({
             isFull,
             width: Math.floor(width),
-            top: Math.floor(top + statusBarHeight),
-            bottom: Math.floor(bottom - statusBarHeight),
+            // edge-to-edge: measureInWindow already counts the status bar
+            top: Math.floor(top),
+            bottom: Math.floor(bottom),
             left: Math.floor(left),
             height: Math.floor(height),
           });
