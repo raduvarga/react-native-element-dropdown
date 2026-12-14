@@ -18,6 +18,7 @@ import {
   Keyboard,
   KeyboardEvent,
   Modal,
+  StatusBar,
   StyleSheet,
   Text,
   TouchableHighlight,
@@ -33,6 +34,8 @@ import { styles } from './styles';
 
 const { isTablet } = useDetectDevice;
 const ic_down = require('../../assets/down.png');
+
+const statusBarHeight: number = StatusBar.currentHeight || 0;
 const MultiSelectComponent = React.forwardRef<
   IMultiSelectRef,
   MultiSelectProps<any>
@@ -211,10 +214,10 @@ const MultiSelectComponent = React.forwardRef<
         setPosition({
           isFull,
           width: Math.floor(width),
-          // edge-to-edge: measureInWindow already counts the status bar
-          top: Math.floor(top),
-          bottom: Math.floor(bottom),
-          left: Math.floor(left),
+          // edge-to-edge: measureInWindow already counts the status bar. Not rounded: the list lines up with its button
+          top: top,
+          bottom: bottom,
+          left: left,
           height: Math.floor(height),
         });
       });
@@ -628,6 +631,12 @@ const MultiSelectComponent = React.forwardRef<
         let keyboardStyle: ViewStyle = {};
 
         let extendHeight = !isTopPosition ? top : bottom;
+
+        // the list's own offset (containerStyle can raise it over the button): never above the status bar
+        const flatStyle: ViewStyle = StyleSheet.flatten(containerStyle) ?? {};
+        const offset =
+          Number(flatStyle.top ?? 0) +
+          Number(flatStyle.marginTop ?? flatStyle.margin ?? 0);
         if (
           keyboardAvoiding &&
           keyboardHeight > 0 &&
@@ -658,7 +667,12 @@ const MultiSelectComponent = React.forwardRef<
                   style={StyleSheet.flatten([
                     styles.flex1,
                     !isTopPosition
-                      ? { paddingTop: extendHeight }
+                      ? {
+                          paddingTop: Math.max(
+                            extendHeight,
+                            statusBarHeight - offset
+                          ),
+                        }
                       : {
                           justifyContent: 'flex-end',
                           paddingBottom: extendHeight,
