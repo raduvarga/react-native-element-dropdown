@@ -214,7 +214,8 @@ const MultiSelectComponent = React.forwardRef<
           // edge-to-edge: measureInWindow already counts the status bar
           top: Math.floor(top),
           bottom: Math.floor(bottom),
-          left: Math.floor(left),
+          // not rounded: the list lines up with its button
+          left: left,
           height: Math.floor(height),
         });
       });
